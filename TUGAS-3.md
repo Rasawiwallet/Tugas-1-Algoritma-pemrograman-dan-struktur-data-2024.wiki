@@ -120,3 +120,85 @@ int main() {
 ```
 
 **### CASE 3**
+![Screenshot (112)](https://github.com/Rasawiwallet/Tugas-1-Algoritma-pemrograman-dan-struktur-data-2024/assets/72932389/a6afb50d-063d-469e-b81a-da9996269543)
+
+
+```
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+// Fungsi untuk menghitung tunjangan jabatan
+double hitung_tunjangan_jabatan(int golongan) {
+    if (golongan == 1) {
+        return 0.05 * 300000; // 5% dari gaji pokok
+    } else if (golongan == 2) {
+        return 0.10 * 300000; // 10% dari gaji pokok
+    } else if (golongan == 3) {
+        return 0.15 * 300000; // 15% dari gaji pokok
+    } else {
+        return 0; // Golongan tidak valid
+    }
+}
+
+// Fungsi untuk menghitung tunjangan pendidikan
+double hitung_tunjangan_pendidikan(string pendidikan) {
+    if (pendidikan == "SMA") {
+        return 0.025 * 300000; // 2.5% dari gaji pokok
+    } else if (pendidikan == "D1") {
+        return 0.05 * 300000; // 5% dari gaji pokok
+    } else if (pendidikan == "D3") {
+        return 0.20 * 300000; // 20% dari gaji pokok
+    } else if (pendidikan == "S1") {
+        return 0.30 * 300000; // 30% dari gaji pokok
+    } else {
+        return 0; // Pendidikan tidak valid
+    }
+}
+
+// Fungsi untuk menghitung honor lembur
+double hitung_honor_lembur(int jam_kerja) {
+    if (jam_kerja > 8) {
+        int jam_lembur = jam_kerja - 8;
+        return jam_lembur * 3500; // Honor lembur per jam
+    } else {
+        return 0; // Tidak ada lembur
+    }
+}
+
+int main() {
+    // Deklarasi variabel
+    string nama_karyawan, pendidikan;
+    int golongan, jam_kerja;
+
+    // Input data karyawan
+    cout << "PROGRAM HITUNG NILAI AKHIR" << endl;
+    cout << "Nama Karyawan: ";
+    getline(cin, nama_karyawan);
+    cout << "Golongan Jabatan (1/2/3): ";
+    cin >> golongan;
+    cout << "Pendidikan (SMA/D1/D3/S1): ";
+    cin >> pendidikan;
+    cout << "Jumlah jam kerja: ";
+    cin >> jam_kerja;
+
+    // Hitung tunjangan jabatan, tunjangan pendidikan, dan honor lembur
+    double tunjangan_jabatan = hitung_tunjangan_jabatan(golongan);
+    double tunjangan_pendidikan = hitung_tunjangan_pendidikan(pendidikan);
+    double honor_lembur = hitung_honor_lembur(jam_kerja);
+
+    // Hitung total gaji
+    double gaji_total = 300000 + tunjangan_jabatan + tunjangan_pendidikan + honor_lembur;
+
+    // Output hasil
+    cout << "\nKaryawan yang bernama " << nama_karyawan << endl;
+    cout << "Tunjangan Jabatan Rp " << tunjangan_jabatan << endl;
+    cout << "Tunjangan Pendidikan Rp " << tunjangan_pendidikan << endl;
+    cout << "Honor Lembur Rp " << honor_lembur << endl;
+    cout << "-----------------------------------" << endl;
+    cout << "Total Gaji Rp " << gaji_total << endl;
+
+    return 0;
+}
+```
