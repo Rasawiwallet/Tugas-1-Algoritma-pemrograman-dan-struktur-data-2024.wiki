@@ -67,3 +67,93 @@ int main() {
 ```
 
 **### CASE 3**
+![Screenshot (113)](https://github.com/Rasawiwallet/Tugas-1-Algoritma-pemrograman-dan-struktur-data-2024/assets/72932389/8aca6c1c-b0dd-419d-acbf-1872935a2c31)
+
+```
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, sum = 0;
+    
+    cout << "Masukkan jumlah baris: ";
+    cin >> n;
+    
+    for (int i = 1; i <= n; ++i) {
+        sum = 0;
+        for (int j = 1; j <= i; ++j) {
+            sum += 2 * j;
+            cout << 2 * j;
+            if (j < i) {
+                cout << " + ";
+            }
+        }
+        cout << " = " << sum << endl;
+    }
+
+    return 0;
+}
+```
+
+**### CASE4**
+![Screenshot (114)](https://github.com/Rasawiwallet/Tugas-1-Algoritma-pemrograman-dan-struktur-data-2024/assets/72932389/d5a89419-59d1-4ee3-84c4-c9dceb7383bf)
+
+```
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, product;
+
+    cout << "Masukkan jumlah baris: ";
+    cin >> n;
+
+    for (int i = 1; i <= n; ++i) {
+        product = 1;
+        for (int j = 1; j <= i; ++j) {
+            int oddNumber = 2 * j - 1;
+            product *= oddNumber;
+            cout << oddNumber;
+            if (j < i) {
+                cout << " * ";
+            }
+        }
+        cout << " = " << product << endl;
+    }
+
+    return 0;
+}
+```
+
+**### CASE 5**
+![Screenshot (115)](https://github.com/Rasawiwallet/Tugas-1-Algoritma-pemrograman-dan-struktur-data-2024/assets/72932389/9de9b78b-a4b4-49fd-9482-524c76000995)
+
+```
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n = 5; // Jumlah baris
+    int sumTotal = 0;
+
+    for (int i = n; i >= 1; --i) {
+        int sum = 0;
+        for (int j = i; j >= 1; --j) {
+            int evenNumber = 2 * j;
+            sum += evenNumber;
+            cout << evenNumber;
+            if (j > 1) {
+                cout << " + ";
+            }
+        }
+        cout << " = " << sum << endl;
+        sumTotal += sum;
+    }
+
+    cout << "----------" << endl;
+    cout << sumTotal << endl;
+
+    return 0;
+}
+
+```
